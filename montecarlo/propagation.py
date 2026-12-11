@@ -28,10 +28,16 @@ def normal(mean: float , error: float, n_samples: int) -> np.ndarray:
     return data
 
 rng=np.random.default_rng(55)
-
+inputs = [
+    ("normal", 0.0, 1.0), # X is Normal with mean 0 and sigma 1
+    ("poisson", 1.0), # Y is Poisson with mean 1
+    ("constant")
+    ("empirical")
+    
+]
 from collections.abc import Callable
 
-def monte_carlo(rng: np.random.generator, f:Callable, distributions: list[tuple], n_samples: int ) -> np.array:
+def monte_carlo(rng: np.random.generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
     """Propagates uncertain results through a function f through monte carlo
     
     args: 
@@ -53,17 +59,27 @@ def monte_carlo(rng: np.random.generator, f:Callable, distributions: list[tuple]
     
 
     samples = []
+  
 
-    for distribution in distributions:
+    for distribution in inputs:
+        kind = distribution[0]
 
-        if distribution[0] == "Normal" or distribution[0] == "normal":
+        if kind == "constant":
+            value = distribution[1]
+            samples.append(np.full(n_samples,value))
+
+
+        elif kind == "normal":
             mean = distribution [1]
             error = distribution [2]
             samples.append(rng.normal(loc=mean, scale=error, size=n_samples))
 
-        elif distribution[0] == "Poisson" or distribution[0] == "poisson":
+        elif kind == "poisson":
             lam=distribution[1]
             samples.append(rng.poisson(lam=lam,size=n_samples))
+        elif kind == "empirical":
+            observations = np.asarray(distribution[1])
+            samples.append(rng.choice(observations, size=n_samples, replace=True))
 
         else:
             raise ValueError(f"Unknown distribution {distribution[0]}")
