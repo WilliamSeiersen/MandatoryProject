@@ -93,9 +93,6 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
     return f(*samples)
 
 
-f_values=propagate(rng,f,[inputs_dict["normal"],inputs_dict["constant"]],100000)
-
-
 def plot_histogram(data: np.ndarray, bins: int, xlabel:  str, ylabel: str, mean: float, sigma: float, color: str, label: str,title: str) -> None:
     plt.hist(data,bins=bins,label=label,color=color)
     plt.axvline(mean, color="red", linestyle="--", label=f"Mean: {mean:.2f}")
@@ -104,7 +101,8 @@ def plot_histogram(data: np.ndarray, bins: int, xlabel:  str, ylabel: str, mean:
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.title(title)
-    plt.legend
+    plt.legend()
+
 
 
 
