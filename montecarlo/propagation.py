@@ -36,7 +36,7 @@ def f(x,y):
 rng=np.random.default_rng(55)
 
 inputs_dict = {
-    "normal": ("normal", 0.0, 1.0),       # X is Normal with mean 0 and sigma 1
+    "normal": ("normal", 35.0, 1.0),       # X is Normal with mean 0 and sigma 1
     "poisson": ("poisson", 1.0),          # Y is Poisson with mean 1
     "constant": ("constant", 1),          # A is a constant value 1
     "empirical": ("empirical", [2, 3]),   # B is picked randomly from the measurements
@@ -94,13 +94,21 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
 
 
 f_values=propagate(rng,f,[inputs_dict["normal"],inputs_dict["constant"]],100000)
-print(f_values)
-print(len(f_values))
+
+
+def plot_histogram(data: np.ndarray, bins: int, xlabel:  str, ylabel: str, mean: float, sigma: float, color: str, label: str,title: str) -> None:
+    plt.hist(data,bins=bins,label=label,color=color)
+    plt.axvline(mean, color="red", linestyle="--", label=f"Mean: {mean:.2f}")
+    plt.axvline(mean + sigma, color="red", linestyle=":", label=f"±σ: {sigma:.2f}")
+    plt.axvline(mean - sigma, color="red", linestyle=":")
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
+    plt.title(title)
+    plt.legend
 
 
 
 
-plt.hist(f_values, bins=500)
-plt.xlabel("f(x, y)")
-plt.ylabel("Count")
-plt.show()
+
+
+
