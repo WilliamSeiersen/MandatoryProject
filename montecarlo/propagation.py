@@ -27,11 +27,11 @@ def normal(mean: float , error: float, n_samples: int) -> np.ndarray:
     data = rng.normal(loc=mean, scale=error, size=n_samples)
     return data
 
-
+rng=np.random.default_rng(55)
 
 from collections.abc import Callable
 
-def monte_carlo(f:Callable, distributions: list[tuple], n_samples: int ) -> np.array:
+def monte_carlo(rng: np.random.generator, f:Callable, distributions: list[tuple], n_samples: int ) -> np.array:
     """Propagates uncertain results through a function f through monte carlo
     
     args: 
@@ -50,7 +50,7 @@ def monte_carlo(f:Callable, distributions: list[tuple], n_samples: int ) -> np.a
             ValueError: If distribution is not poisson or normal
                 
     """
-    rng=np.random.default_rng(55)
+    
 
     samples = []
 
