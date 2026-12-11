@@ -27,17 +27,23 @@ def normal(mean: float , error: float, n_samples: int) -> np.ndarray:
     data = rng.normal(loc=mean, scale=error, size=n_samples)
     return data
 
+
+def f(x,y):
+    return x*np.e**(-y)
+
+
+
 rng=np.random.default_rng(55)
 inputs = [
     ("normal", 0.0, 1.0), # X is Normal with mean 0 and sigma 1
     ("poisson", 1.0), # Y is Poisson with mean 1
-    ("constant")
-    ("empirical")
+    ("constant", 1), #A is a constant value 1 
+    ("empirical", [2, 3]) #B is picked randomly from the measurements
     
 ]
 from collections.abc import Callable
 
-def monte_carlo(rng: np.random.generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
+def monte_carlo(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
     """Propagates uncertain results through a function f through monte carlo
     
     args: 
@@ -86,3 +92,5 @@ def monte_carlo(rng: np.random.generator, f:Callable, inputs: list[tuple], n_sam
     return f(*samples)
 
 
+f_values=monte_carlo(rng,f,[inputs[0],inputs[0]],100)
+print(f_values)
