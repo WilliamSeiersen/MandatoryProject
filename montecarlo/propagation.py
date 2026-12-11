@@ -1,5 +1,5 @@
 import numpy as np
-
+import matplotlib.pyplot as plt
 
 
 
@@ -34,13 +34,14 @@ def f(x,y):
 
 
 rng=np.random.default_rng(55)
-inputs = [
-    ("normal", 0.0, 1.0), # X is Normal with mean 0 and sigma 1
-    ("poisson", 1.0), # Y is Poisson with mean 1
-    ("constant", 1), #A is a constant value 1 
-    ("empirical", [2, 3]) #B is picked randomly from the measurements
+
+inputs_dict = {
+    "normal": ("normal", 0.0, 1.0),       # X is Normal with mean 0 and sigma 1
+    "poisson": ("poisson", 1.0),          # Y is Poisson with mean 1
+    "constant": ("constant", 1),          # A is a constant value 1
+    "empirical": ("empirical", [2, 3]),   # B is picked randomly from the measurements
     
-]
+}
 from collections.abc import Callable
 
 def monte_carlo(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
@@ -88,9 +89,18 @@ def monte_carlo(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sam
             samples.append(rng.choice(observations, size=n_samples, replace=True))
 
         else:
-            raise ValueError(f"Unknown distribution {distribution[0]}")
+            raise ValueError("Unknown distribution")
     return f(*samples)
 
 
-f_values=monte_carlo(rng,f,[inputs[0],inputs[0]],100)
+f_values=monte_carlo(rng,f,[inputs_dict["normal"],inputs_dict["constant"]],100000)
 print(f_values)
+print(len(f_values))
+
+
+
+
+plt.hist(f_values, bins=500)
+plt.xlabel("f(x, y)")
+plt.ylabel("Count")
+plt.show()
