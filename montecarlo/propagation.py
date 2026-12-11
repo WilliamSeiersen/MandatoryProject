@@ -44,7 +44,7 @@ inputs_dict = {
 }
 from collections.abc import Callable
 
-def monte_carlo(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
+def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
     """Propagates uncertain results through a function f through monte carlo
     
     args: 
@@ -93,7 +93,7 @@ def monte_carlo(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sam
     return f(*samples)
 
 
-f_values=monte_carlo(rng,f,[inputs_dict["normal"],inputs_dict["constant"]],100000)
+f_values=propagate(rng,f,[inputs_dict["normal"],inputs_dict["constant"]],100000)
 print(f_values)
 print(len(f_values))
 
