@@ -39,6 +39,16 @@ rng=np.random.default_rng(55)
 
 from collections.abc import Callable
 
+inputs_dict = {
+    "normal": ("normal", 35.0, 1.0),       # X is Normal with mean 0 and sigma 1
+    "poisson": ("poisson", 1.0),          # Y is Poisson with mean 1
+    "constant": ("constant", 1),          # A is a constant value 1
+    "empirical": ("empirical", [2, 3]),  # B is picked randomly from the measurements
+    "Uniorm":("uniform",1,-1)            #C Draws values randomly between -1 and 1 with each value equally likely" 
+    
+    }
+
+
 def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
     """Propagates uncertain results through a function f through monte carlo
     
@@ -47,23 +57,18 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
             The function to propragate through
 
         distribution: The type of distribution, that takes one tuple per distribution. Written as:
-            [("normal",mean,error),("poisson",lam)]
+            [("normal",mean,error),("poisson",lam)] or whatever distribution yo uwant
 
         n_samples: 
             Amount of samples to draw
 
         Returns: 
             f(*samples): The samples from the distribution through f
+        
         Raises:
             ValueError: If distribution is not poisson or normal
                 
     """
-    inputs_dict = {
-    "normal": ("normal", 35.0, 1.0),       # X is Normal with mean 0 and sigma 1
-    "poisson": ("poisson", 1.0),          # Y is Poisson with mean 1
-    "constant": ("constant", 1),          # A is a constant value 1
-    "empirical": ("empirical", [2, 3]),   # B is picked randomly from the measurements
-    }
 
     samples = []
   
