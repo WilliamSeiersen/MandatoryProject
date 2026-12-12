@@ -35,13 +35,8 @@ def f(x,y):
 
 rng=np.random.default_rng(55)
 
-inputs_dict = {
-    "normal": ("normal", 35.0, 1.0),       # X is Normal with mean 0 and sigma 1
-    "poisson": ("poisson", 1.0),          # Y is Poisson with mean 1
-    "constant": ("constant", 1),          # A is a constant value 1
-    "empirical": ("empirical", [2, 3]),   # B is picked randomly from the measurements
-    
-}
+
+
 from collections.abc import Callable
 
 def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_samples: int ) -> np.array:
@@ -63,7 +58,12 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
             ValueError: If distribution is not poisson or normal
                 
     """
-    
+    inputs_dict = {
+    "normal": ("normal", 35.0, 1.0),       # X is Normal with mean 0 and sigma 1
+    "poisson": ("poisson", 1.0),          # Y is Poisson with mean 1
+    "constant": ("constant", 1),          # A is a constant value 1
+    "empirical": ("empirical", [2, 3]),   # B is picked randomly from the measurements
+    }
 
     samples = []
   
@@ -91,6 +91,8 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
         else:
             raise ValueError("Unknown distribution")
     return f(*samples)
+
+
 
 
 def plot_histogram(data: np.ndarray, bins: int, xlabel:  str, ylabel: str, mean: float, sigma: float, color: str, label: str,title: str) -> None:
