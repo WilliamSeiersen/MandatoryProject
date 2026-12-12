@@ -88,9 +88,16 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
             observations = np.asarray(distribution[1])
             samples.append(rng.choice(observations, size=n_samples, replace=True))
 
+        elif kind == "uniform":
+            low=distribution[1]
+            high=distribution[2]
+            samples.append(rng.uniform(low,high,size=n_samples))
+
+
         else:
             raise ValueError("Unknown distribution")
     return f(*samples)
+
 
 
 
