@@ -62,8 +62,8 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
         n_samples: 
             Amount of samples to draw
 
-        Returns: 
-            f(*samples): The samples from the distribution through f
+    Returns: 
+        f(*samples): The samples from the distribution through f
         
         Raises:
             ValueError: If distribution is not poisson or normal
