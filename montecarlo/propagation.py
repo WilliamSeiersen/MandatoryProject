@@ -108,6 +108,23 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
 
 
 def plot_histogram(data: np.ndarray, bins: int, xlabel:  str, ylabel: str, mean: float, sigma: float, color: str, label: str,title: str) -> None:
+    """ Plot a histogram over the data with lines at ±σ marking sigma and a line marking the mean
+    Args: 
+        data: The values to plot
+        bins: Amount of bins
+        xlabel: The xlabel
+        ylabel: The ylabel
+        mean: The mean value of the data
+        sigma. The standard deviation of the data
+        color: The color of the bars
+        label: The label on the histogram
+        title: The title of the plot
+
+    Returns:
+            none. It plots the histogram
+
+
+    """
     plt.hist(data,bins=bins,label=label,color=color)
     plt.axvline(mean, color="red", linestyle="--", label=f"Mean: {mean:.2f}")
     plt.axvline(mean + sigma, color="red", linestyle=":", label=f"±σ: {sigma:.2f}")
