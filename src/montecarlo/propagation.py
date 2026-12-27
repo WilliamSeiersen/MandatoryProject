@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+rng=np.random.default_rng(55)
 
 
 
@@ -32,6 +33,12 @@ X = Normal(0.0, 1.0) # stores 0.0 and 1.0 as the self.mean and self.std attribut
 # Ask for a random number from the distribution:
 x = X.sample(rng) # provide an rng and get a number back
 
+class Uniform:
+    def __init__(self,low: float, high: float) -> None:
+        self.low = low
+        self.high = high
+    def sample(self,rng: np.random.Generator) -> float:
+        return rng.uniform(self.low,self.high)
 
 
 def normal(mean: float , error: float, n_samples: int) -> np.ndarray:
@@ -63,7 +70,7 @@ def f(x,y):
 
 
 
-rng=np.random.default_rng(55)
+
 
 
 
