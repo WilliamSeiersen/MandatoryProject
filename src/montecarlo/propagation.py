@@ -41,6 +41,15 @@ class Uniform:
         return rng.uniform(self.low,self.high)
 
 
+class Poisson:
+    def __init__(self,lam: int) -> None:
+        self.lam = lam
+    def sample(self,rng: np.random.Generator) -> float:
+        return rng.poisson(self.lam)
+    
+
+
+
 def normal(mean: float , error: float, n_samples: int) -> np.ndarray:
 
     """ Draws n_samples from a random gaussian distribution with a centered mean, and a standard deviation error
