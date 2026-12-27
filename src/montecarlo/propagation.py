@@ -6,15 +6,18 @@ from collections.abc import Callable
 from typing import Any
 import numpy as np 
 
+rng=np.random.default_rng(55)
 
-from typing import Any # import a type hint that allows any kind of variable type
 
 class RandomInput:
 
-    
+
     """Basic class for representing random variables""" 
     def sample(self, rng: np.random.Generator) -> Any:
         ... # leave unspecified - this is going to be different across different kinds of inputs
+
+
+
 class Model(RandomInput): # By putting `RandomInput` in () we indicate to python that `Model` must follow its blueprint
                           # This is called "inheritance"; `Model` is now a daugther class of `RandomInput`
                           #   and we can use `RandomInput` when we type hint it. 
@@ -24,12 +27,26 @@ class Model(RandomInput): # By putting `RandomInput` in () we indicate to python
     def sample(self, rng: np.random.Generator) -> Any:
         return self.model(rng) # when asking for a random number, return call the provided model function
 
-rng=np.random.default_rng(55)
+class Constant(RandomInput):
+    """Input that always returns the same (I.e constant)"""
+    def __init__(self,value: any) -> None:
+        self.value = value
+    def sample(self,rng: np.random.Generator) -> Any:
+        return self.value
+
+
+class Empirical(RandomInput):
+    """Input that picks random values from a set of obvservations"""
+    def __init__(self, observations: list | tuple | set) -> None:
+        self.observations = observations
+
+    def sample(self,rng: np.random.Generator) -> Any:
+        return rng.choice(self.observations)
 
 
 
-class Model(RandomInput):
-    def __init__(self,model)
+
+
 
 
 
