@@ -39,7 +39,7 @@ class Constant(RandomInput):
 class Empirical(RandomInput):
     """Input that picks random values from a set of obvservations"""
     def __init__(self, observations: list | tuple | set) -> None:
-        self.observations = observations
+        self.observations = list(observations)
 
     def sample(self,rng: np.random.Generator) -> Any:
 
@@ -149,20 +149,16 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
     """Propagates uncertain results through a function f through monte carlo
     
     args: 
-        f (function):
-            The function to propragate through
+        rng: A random number generator
 
-        distribution: The type of distribution, that takes one tuple per distribution. Written as:
-            [("normal",mean,error),("poisson",lam)] or whatever distribution yo uwant
+        f: The function to propagate through
 
-        n_samples: 
-            Amount of samples to draw
+        inputs: One input per argument of f, in the same order. For example:
+            [Normal(mean, std), Poisson(lam)]
 
+        n_samples: Amount of samples to draw
     Returns: 
         f(*samples): The samples from the distribution through f
-        
-        Raises:
-            ValueError: If distribution is not poisson or normal
                 
     """
 
@@ -173,7 +169,7 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
         samples.append(np.array(values))
 
     return f(*samples)
-    
+
             
 
 
