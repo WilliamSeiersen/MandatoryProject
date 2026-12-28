@@ -31,6 +31,7 @@ class Constant(RandomInput):
     """Input that always returns the same (I.e constant)"""
     def __init__(self,value: any) -> None:
         self.value = value
+        
     def sample(self,rng: np.random.Generator) -> Any:
         return self.value
 
@@ -41,6 +42,7 @@ class Empirical(RandomInput):
         self.observations = observations
 
     def sample(self,rng: np.random.Generator) -> Any:
+
         return rng.choice(self.observations)
 
 
@@ -165,37 +167,14 @@ def propagate(rng: np.random.Generator, f:Callable, inputs: list[tuple], n_sampl
     """
 
     samples = []
-  
 
-    for distribution in inputs:
-        kind = distribution[0]
+    for random_input in inputs:
+        values = [random_input.sample(rng) for i in range(n_samples)]
+        samples.append(np.array(values))
 
-        if kind == "constant":
-            value = distribution[1]
-            samples.append(np.full(n_samples,value))
-
-
-        elif kind == "normal":
-            mean = distribution [1]
-            error = distribution [2]
-            samples.append(rng.normal(loc=mean, scale=error, size=n_samples))
-
-        elif kind == "poisson":
-            lam=distribution[1]
-            samples.append(rng.poisson(lam=lam,size=n_samples))
-        elif kind == "empirical":
-            observations = np.asarray(distribution[1])
-            samples.append(rng.choice(observations, size=n_samples, replace=True))
-
-        elif kind == "uniform":
-            low=distribution[1]
-            high=distribution[2]
-            samples.append(rng.uniform(low,high,size=n_samples))
-
-
-        else:
-            raise ValueError("Unknown distribution")
     return f(*samples)
+    
+            
 
 
 
